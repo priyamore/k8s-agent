@@ -45,7 +45,7 @@ Setup: a ResourceQuota that allows 1 pod, and a Deployment that asks for 3.
     kubectl create quota pod-limit --hard=pods=1
     kubectl create deployment web --image=nginx --replicas=3
 
-Run:
+Run (Shortened):
 
     [step 1] get_pods {'namespace': 'default'}
     [step 1] get_events {'namespace': 'default'}
