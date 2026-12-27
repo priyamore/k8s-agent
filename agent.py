@@ -37,6 +37,17 @@ TOOLS = [
         },
     },
     {
+        "name": "describe_resourcequota",
+        "description": "Show resource quota for the given namespace to check for the used, hard CPU, memory, pods allocated quota.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "namespace": {"type": "string"},
+            },
+            "required": ["namespace"],
+        },
+    },
+    {
         "name": "get_pod_logs",
         "description": "Show the last 40 log lines of a pod's container (kubectl logs --tail=40).",
         "input_schema": {
@@ -95,6 +106,8 @@ def run_tool(tool_name, tool_input):
         return run_kubectl(["logs", tool_input["pod_name"], "-n", namespace, "--tail=40"])
     if tool_name == "get_events":
         return run_kubectl(["events", "-n", namespace])
+    if tool_name == "describe_resourcequota":
+        return run_kubectl(["describe", "resourcequota", "-n", namespace])
     if tool_name == "get_service_endpoints":
         service_name = tool_input["service_name"]
         service_output = run_kubectl(["get", "service", service_name, "-n", namespace, "-o", "wide"])
